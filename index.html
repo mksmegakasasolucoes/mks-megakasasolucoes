@@ -520,11 +520,49 @@ body.dialog-open .cart-fab{opacity:0 !important;pointer-events:none !important}
 @keyframes handSpin{to{transform:rotate(360deg)}}
 @media(max-width:700px){.point.bubble{padding:10px;gap:8px;font-size:12.5px}.point.bubble .svc-ico{width:44px;height:44px}.point.bubble .svc-ico .ico-svg{width:28px;height:28px}.loc-txt strong,.loc-txt address{font-size:16px}.about-points{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.photo-badge,.loc-card .sa-btn,.point.bubble,.loc-bubble,.store-photo,.service-steps li,.i-pin,.dot,.i-cart,.i-box,.i-glass,.wave,.hand{animation:none !important;transition:none !important}}
+
+/* ---- cabeçalho centralizado ---- */
+@media(min-width:851px){.nav{display:grid;grid-template-columns:1fr auto 1fr;gap:20px}.nav .brand{justify-self:start}.nav .navlinks{justify-self:center}.nav .cart-button{justify-self:end}}
+/* ---- painel de pedidos de serviço ---- */
+.srv-top{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin-bottom:12px}
+.srv-sum{display:flex;gap:10px;flex-wrap:wrap;flex:1}
+.srv-stat{flex:1;min-width:104px;background:#fff;border:1px solid #dce3ef;border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}
+.srv-stat span{grid-row:1/3;font-size:24px}.srv-stat b{font-size:22px;color:#123779;line-height:1}.srv-stat small{color:#596983;font-size:11px;font-weight:700}
+.srv-new,.srv-newform button,.srv-filters button{border:0;border-radius:10px;background:#073c9b;color:#fff;font-weight:800;padding:10px 16px;cursor:pointer}
+.srv-newform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;background:#fff;border:1px dashed #9fb4de;border-radius:14px;padding:12px;margin-bottom:12px}
+.srv-newform[hidden]{display:none}
+.srv-newform input,.srv-newform select,.srv-filters select{border:1px solid #cdd7ea;border-radius:9px;padding:9px;font:inherit;background:#fff;color:#17233a;min-width:0}
+.srv-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.srv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.srv-empty{grid-column:1/-1;text-align:center;padding:30px;color:#596983}
+.srv-card{--uc:#e0a800;background:#fff;border:1px solid #dce3ef;border-left:7px solid var(--uc);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 18px #0b2a6a14;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.srv-card:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 14px 28px #0b2a6a2b}
+.srv-card.u-urgente{--uc:#e8281f}.srv-card.u-alta{--uc:#ff8a00}.srv-card.u-media{--uc:#e0a800}.srv-card.u-baixa{--uc:#1faa66}
+.srv-card.done{opacity:.72;border-left-color:#8a97ad}
+.srv-cardtop{display:flex;gap:12px;align-items:center}
+.srv-ico{width:54px;height:54px;font-size:26px;flex:none;animation:none}
+.srv-head{min-width:0}.srv-head small{display:block;color:#596983;font-size:12.5px;margin-top:3px;overflow-wrap:anywhere}
+.srv-title{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.srv-title strong{font-family:var(--site-font-heading);font-size:17px;color:#123779}
+.srv-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;color:#fff}
+.b-urgente{background:#e8281f}.b-alta{background:#ff8a00}.b-media{background:#c79500}.b-baixa{background:#1faa66}.b-late{background:#7a1010}
+.srv-desc{margin:0;font-size:13.5px;line-height:1.5;color:#2b3a55;overflow-wrap:anywhere}
+.srv-seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #cdd7ea;border-radius:11px;overflow:hidden}
+.srv-seg button{border:0;background:#f3f6fc;color:#3c4a66;font-weight:700;font-size:12.5px;padding:9px 4px;cursor:pointer;transition:background .2s}
+.srv-seg button+button{border-left:1px solid #cdd7ea}.srv-seg button:not(.on):hover{background:#e4ecfb}
+.srv-seg button.on{color:#fff}.srv-seg .s-novo{background:#073c9b}.srv-seg .s-andamento{background:#ff8a00}.srv-seg .s-finalizado{background:#1faa66}
+.srv-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.srv-d{background:#f3f6fc;border-radius:10px;padding:7px 9px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.srv-d small{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#596983}
+.srv-d input{border:0;background:transparent;font:inherit;color:#17233a;padding:0;min-width:0}
+.srv-notes{width:100%;border:1px solid #dce3ef;border-radius:10px;padding:8px;font:inherit;font-size:13px;resize:vertical;background:#fff;color:#17233a}
+.srv-act{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.srv-wa{background:#1faa66;color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:8px 12px;border-radius:999px}
+.srv-del{border:0;background:transparent;color:#b3261e;font-weight:700;cursor:pointer;margin-left:auto}
+@media(max-width:540px){.srv-list{grid-template-columns:1fr}.srv-dates{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="topline"><div class="container"><span>🔧 Ferramentas • Elétrica • Hidráulica • Utilidades</span><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Jo%C3%A3o+XXIII+1540+Uberaba+MG" target="_blank" rel="noopener" style="color:inherit">📍 Avenida João XXIII, 1540 – Uberaba/MG</a></span><span>📞 (34) 3230-8882</span></div></div>
   <header>
     <div class="container nav">
       <a class="brand" href="#inicio" aria-label="MKS Megakasa Soluções - início">
@@ -578,7 +616,7 @@ body.dialog-open .cart-fab{opacity:0 !important;pointer-events:none !important}
           <div class="sf-grid">
             <label class="sf-field">Seu nome<input id="sfName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Como podemos te chamar?"></label>
             <label class="sf-field">Bairro ou endereço do serviço<input id="sfPlace" name="place" type="text" maxlength="120" autocomplete="street-address" placeholder="Ex.: Bairro Santa Maria, Uberaba"></label>
-            <label class="sf-field full">Quando você precisa?<select id="sfWhen" name="when"><option value="">Selecione…</option><option>Urgente (o mais rápido possível)</option><option>Nesta semana</option><option>Neste mês</option><option>Ainda estou planejando / só orçamento</option></select></label>
+            <label class="sf-field">Seu WhatsApp (opcional)<input id="sfPhone" name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="(34) 99999-9999"></label><label class="sf-field full">Qual a urgência?<select id="sfWhen" name="when"><option value="">Selecione…</option><option value="urgente">🔴 Urgente (o mais rápido possível)</option><option value="alta">🟠 Alta (nesta semana)</option><option value="media">🟡 Média (neste mês)</option><option value="baixa">🟢 Baixa (planejando / só orçamento)</option></select></label>
             <label class="sf-field full">Descreva o que precisa<textarea id="sfDesc" name="desc" rows="4" maxlength="600" placeholder="Conte o que está acontecendo ou o que você quer fazer. Pode ser curto, as fotos ajudam bastante."></textarea></label>
           </div>
           <div class="sf-actions"><button class="wa-btn" type="submit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 2.67A13.2 13.2 0 0 0 4.7 22.5L2.7 29.3l7-1.84A13.2 13.2 0 1 0 16.04 2.67zm0 24.2a10.96 10.96 0 0 1-5.6-1.54l-.4-.24-4.15 1.09 1.11-4.04-.26-.42a10.97 10.97 0 1 1 9.3 5.15zm6.02-8.2c-.33-.17-1.95-.96-2.25-1.07-.3-.11-.52-.17-.74.17-.22.33-.85 1.07-1.04 1.29-.19.22-.38.25-.71.08a8.9 8.9 0 0 1-2.63-1.62 9.9 9.9 0 0 1-1.82-2.27c-.19-.33-.02-.5.14-.67.15-.15.33-.38.5-.57.17-.19.22-.33.33-.55.11-.22.06-.41-.03-.58-.08-.17-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.58.08-.88.41-.3.33-1.15 1.12-1.15 2.74s1.18 3.18 1.34 3.4c.17.22 2.32 3.55 5.63 4.97.79.34 1.4.54 1.88.69.79.25 1.51.22 2.08.13.63-.09 1.95-.8 2.22-1.57.28-.77.28-1.43.19-1.57-.08-.14-.3-.22-.63-.39z" fill="currentColor"/></svg>Enviar pelo WhatsApp</button><span class="sf-note">Você confirma o envio na própria conversa do WhatsApp.</span></div>
@@ -603,14 +641,17 @@ body.dialog-open .cart-fab{opacity:0 !important;pointer-events:none !important}
   <a class="wa-float" id="floatingWhatsApp" href="https://wa.me/553432308882?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20MKS!" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 2.67A13.25 13.25 0 0 0 4.68 22.75L3 29l6.42-1.64A13.27 13.27 0 1 0 16.04 2.67Zm0 24.1c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.81.98 1.02-3.71-.27-.43a10.83 10.83 0 1 1 9.2 4.97Zm5.95-8.11c-.33-.17-1.96-.97-2.26-1.08-.3-.11-.52-.17-.74.17-.22.33-.85 1.08-1.04 1.3-.19.22-.39.25-.72.08-.33-.17-1.4-.52-2.66-1.65-.98-.87-1.64-1.95-1.83-2.28-.19-.33-.02-.51.14-.68.15-.15.33-.39.5-.58.17-.19.22-.33.33-.55.11-.22.06-.41-.03-.58-.08-.17-.74-1.79-1.02-2.45-.27-.64-.54-.55-.74-.56l-.63-.01c-.22 0-.58.08-.88.41-.3.33-1.15 1.13-1.15 2.75s1.18 3.19 1.34 3.41c.17.22 2.32 3.54 5.62 4.96.79.34 1.4.55 1.88.7.79.25 1.51.21 2.08.13.63-.09 1.96-.8 2.24-1.57.28-.77.28-1.43.19-1.57-.08-.14-.3-.22-.63-.39Z"/></svg></a>
   <button class="admin-launch" id="openAdmin" type="button" style="display:none">⚙ Administração</button>
   <div class="admin-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-label="Entrar na administração"><div class="admin-box" style="max-width:420px"><button class="admin-close" id="closeLogin" type="button" aria-label="Fechar">×</button><h2>Entrar na administração</h2><form id="loginForm"><div class="admin-fields" style="grid-template-columns:1fr"><label>E-mail<input id="loginEmail" type="email" autocomplete="username" required></label><label>Senha<input id="loginPass" type="password" autocomplete="current-password" required></label></div><div class="admin-actions"><button id="loginSubmit" type="submit">Entrar</button></div><p id="loginStatus" class="admin-status" aria-live="polite"></p></form></div></div>
-  <div class="admin-overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-label="Painel administrativo"><div class="admin-box"><button class="admin-close" id="closeAdmin" aria-label="Fechar">×</button><h2>Central de administração MKS</h2><p>Gerencie o catálogo e as informações da loja por formulários simples. Os dados ficam salvos no servidor e aparecem para todos os clientes. Só quem fez login pode alterar.</p><div class="admin-tabs"><button class="active" data-admin-tab="productsPane">📦 Produtos e preços</button><button data-admin-tab="storePane">🏪 Informações da loja</button><button data-admin-tab="securityPane">🔐 Acesso e backup</button></div><section class="admin-pane active" id="productsPane"><div class="admin-card wide" style="margin-bottom:14px"><h3>🔎 Leitor de código de barras</h3><label for="barcodeScanner" style="display:block;font-weight:800;margin-bottom:7px">Clique no campo e passe o leitor no código do produto</label><input id="barcodeScanner" type="text" inputmode="numeric" autocomplete="off" placeholder="Aguardando leitura do código de barras…" maxlength="14" style="width:100%;min-height:48px;padding:12px;border:2px solid #0b55b8;border-radius:10px;font-size:18px;letter-spacing:1px"><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:10px"><label style="display:flex;gap:8px;align-items:center;font-weight:800;cursor:pointer"><input type="checkbox" id="quickMode" checked> ⚡ Modo cadastro rápido</label><button type="button" id="camBtn" class="muted" style="border:1px solid #d3dcec;background:#fff;color:#24416f;border-radius:9px;padding:9px 14px;cursor:pointer;font-weight:850">📷 Ler com a câmera</button><button type="button" id="camStop" class="muted" hidden style="border:1px solid #d3dcec;background:#fff;color:#24416f;border-radius:9px;padding:9px 14px;cursor:pointer;font-weight:850">Parar câmera</button></div><video id="camVideo" playsinline muted hidden style="width:100%;max-width:420px;border-radius:10px;margin-top:10px;background:#000"></video><p style="font-size:12px;margin:8px 0 0">No modo rápido: leia o código → o nome é buscado online (quando existir) → digite só preço e estoque → Enter salva e já deixa o leitor pronto para o próximo.</p>
-<p id="barcodeStatus" class="admin-status" aria-live="polite">Leitores USB que funcionam como teclado são compatíveis. Configure o leitor para enviar Enter após a leitura.</p></div><div class="admin-product-layout"><div class="admin-card"><h3 id="productFormTitle">Adicionar produto</h3><div class="admin-fields"><label>Nome do produto<input id="pName" placeholder="Ex.: Furadeira de impacto"></label><label>Categoria<input id="pCategory" list="categorySuggestions" placeholder="Ex.: Ferramentas"><datalist id="categorySuggestions"><option>Ferramentas</option><option>Elétrica</option><option>Hidráulica</option><option>Casa</option><option>Eletrônicos</option><option>Máquinas</option></datalist></label><label>Preço de venda (R$)<input id="pPrice" type="number" min="0" step="0.01" placeholder="0,00"></label><label>Preço anterior / promocional (opcional)<input id="pOldPrice" type="number" min="0" step="0.01" placeholder="Preço antes do desconto"></label><label>Estoque disponível<input id="pStock" type="number" min="0" step="1" placeholder="Ex.: 12"></label><label>Código / referência (opcional)<input id="pSku" placeholder="Ex.: FUR-001"></label><label>Código de barras (EAN/UPC)<input id="pBarcode" inputmode="numeric" maxlength="14" placeholder="Ex.: 7891234567895"></label><label>Ícone do produto<input id="pIcon" placeholder="Ex.: 🔧" value="📦"></label><label>Foto do produto (opcional)<input id="pImage" type="file" accept="image/*"></label><label class="wide">Descrição para o cliente<textarea id="pDescription" placeholder="Descreva marca, modelo, medidas, voltagem e outras informações importantes"></textarea></label><div class="wide" style="display:flex;align-items:center;gap:12px"><div class="admin-preview" id="pImagePreview">📷</div><small style="color:#66758e">Prévia da foto do produto</small></div><div class="wide"><div class="image-editor" id="imageEditor"><strong>Ajustar foto do produto (recorte 4:3)</strong><div class="image-crop-stage"><img id="imageCropPreview" alt="Prévia do enquadramento"></div><div class="image-editor-controls"><label>Zoom <input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1"><output id="cropZoomValue">1,00×</output></label><label>Horizontal <input id="cropX" type="range" min="0" max="100" value="50"><output id="cropXValue">50%</output></label><label>Vertical <input id="cropY" type="range" min="0" max="100" value="50"><output id="cropYValue">50%</output></label></div><div class="image-editor-actions"><button type="button" id="applyCrop">Aplicar enquadramento</button><button type="button" class="muted" id="resetCrop">Centralizar foto</button></div><small>Use os controles para posicionar e aproximar a imagem. O recorte será salvo no produto.</small></div></div></div><div class="admin-actions"><button id="saveProduct">＋ Salvar produto</button><button class="muted" id="clearProduct">Limpar formulário</button></div><p id="productStatus" class="admin-status" aria-live="polite"></p></div><div class="admin-card"><h3>Produtos cadastrados</h3><input id="adminProductSearch" placeholder="Buscar produto..." style="width:100%;padding:11px;border:1px solid #ccd6e6;border-radius:9px;margin-bottom:12px"><div id="adminProductsList" class="admin-products-list"></div></div></div></section><section class="admin-pane" id="storePane"><div class="admin-card"><h3>Informações exibidas no site</h3><div class="admin-fields"><label>WhatsApp com DDI e DDD<input id="adminPhone" placeholder="5534999999999"></label><label>Telefone exibido<input id="adminDisplayPhone" placeholder="(34) 3230-8882"></label><label>Título principal da página<input id="adminHeroTitle" placeholder="Tudo o que você precisa"></label><label>Frase de apresentação<input id="adminHeroText" placeholder="Especializada em soluções"></label><label class="wide">Texto sobre a loja<textarea id="adminAboutText" placeholder="Conte aos clientes sobre sua loja"></textarea></label><label>Cor principal<input id="adminPrimary" type="color" value="#073c9b"></label><label>Cor de destaque<input id="adminSecondary" type="color" value="#f3261d"></label></div><div class="admin-actions"><button id="saveStore">Salvar informações da loja</button></div><p id="storeStatus" class="admin-status" aria-live="polite"></p></div></section><section class="admin-pane" id="securityPane"><div class="admin-card"><h3>Conta e cópia de segurança</h3><p id="sessionInfo"></p><div class="admin-actions"><button class="muted" id="exportAdmin">⬇ Exportar backup (JSON)</button><button class="muted" id="logoutAdmin">Sair da administração</button></div><p id="adminStatus" class="admin-status" aria-live="polite"></p><p>Os produtos ficam no banco de dados online. Exporte o backup de vez em quando para ter uma cópia sua.</p></div></section></div></div>
+  <div class="admin-overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-label="Painel administrativo"><div class="admin-box"><button class="admin-close" id="closeAdmin" aria-label="Fechar">×</button><h2>Central de administração MKS</h2><p>Gerencie o catálogo e as informações da loja por formulários simples. Os dados ficam salvos no servidor e aparecem para todos os clientes. Só quem fez login pode alterar.</p><div class="admin-tabs"><button class="active" data-admin-tab="productsPane">📦 Produtos e preços</button><button data-admin-tab="storePane">🏪 Informações da loja</button><button data-admin-tab="servicesPane" id="srvTabBtn">🛠 Pedidos de serviço</button><button data-admin-tab="securityPane">🔐 Acesso e backup</button></div><section class="admin-pane active" id="productsPane"><div class="admin-card wide" style="margin-bottom:14px"><h3>🔎 Leitor de código de barras</h3><label for="barcodeScanner" style="display:block;font-weight:800;margin-bottom:7px">Clique no campo e passe o leitor no código do produto</label><input id="barcodeScanner" type="text" inputmode="numeric" autocomplete="off" placeholder="Aguardando leitura do código de barras…" maxlength="14" style="width:100%;min-height:48px;padding:12px;border:2px solid #0b55b8;border-radius:10px;font-size:18px;letter-spacing:1px"><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:10px"><label style="display:flex;gap:8px;align-items:center;font-weight:800;cursor:pointer"><input type="checkbox" id="quickMode" checked> ⚡ Modo cadastro rápido</label><button type="button" id="camBtn" class="muted" style="border:1px solid #d3dcec;background:#fff;color:#24416f;border-radius:9px;padding:9px 14px;cursor:pointer;font-weight:850">📷 Ler com a câmera</button><button type="button" id="camStop" class="muted" hidden style="border:1px solid #d3dcec;background:#fff;color:#24416f;border-radius:9px;padding:9px 14px;cursor:pointer;font-weight:850">Parar câmera</button></div><video id="camVideo" playsinline muted hidden style="width:100%;max-width:420px;border-radius:10px;margin-top:10px;background:#000"></video><p style="font-size:12px;margin:8px 0 0">No modo rápido: leia o código → o nome é buscado online (quando existir) → digite só preço e estoque → Enter salva e já deixa o leitor pronto para o próximo.</p>
+<p id="barcodeStatus" class="admin-status" aria-live="polite">Leitores USB que funcionam como teclado são compatíveis. Configure o leitor para enviar Enter após a leitura.</p></div><div class="admin-product-layout"><div class="admin-card"><h3 id="productFormTitle">Adicionar produto</h3><div class="admin-fields"><label>Nome do produto<input id="pName" placeholder="Ex.: Furadeira de impacto"></label><label>Categoria<input id="pCategory" list="categorySuggestions" placeholder="Ex.: Ferramentas"><datalist id="categorySuggestions"><option>Ferramentas</option><option>Elétrica</option><option>Hidráulica</option><option>Casa</option><option>Eletrônicos</option><option>Máquinas</option></datalist></label><label>Preço de venda (R$)<input id="pPrice" type="number" min="0" step="0.01" placeholder="0,00"></label><label>Preço anterior / promocional (opcional)<input id="pOldPrice" type="number" min="0" step="0.01" placeholder="Preço antes do desconto"></label><label>Estoque disponível<input id="pStock" type="number" min="0" step="1" placeholder="Ex.: 12"></label><label>Código / referência (opcional)<input id="pSku" placeholder="Ex.: FUR-001"></label><label>Código de barras (EAN/UPC)<input id="pBarcode" inputmode="numeric" maxlength="14" placeholder="Ex.: 7891234567895"></label><label>Ícone do produto<input id="pIcon" placeholder="Ex.: 🔧" value="📦"></label><label>Foto do produto (opcional)<input id="pImage" type="file" accept="image/*"></label><label class="wide">Descrição para o cliente<textarea id="pDescription" placeholder="Descreva marca, modelo, medidas, voltagem e outras informações importantes"></textarea></label><div class="wide" style="display:flex;align-items:center;gap:12px"><div class="admin-preview" id="pImagePreview">📷</div><small style="color:#66758e">Prévia da foto do produto</small></div><div class="wide"><div class="image-editor" id="imageEditor"><strong>Ajustar foto do produto (recorte 4:3)</strong><div class="image-crop-stage"><img id="imageCropPreview" alt="Prévia do enquadramento"></div><div class="image-editor-controls"><label>Zoom <input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1"><output id="cropZoomValue">1,00×</output></label><label>Horizontal <input id="cropX" type="range" min="0" max="100" value="50"><output id="cropXValue">50%</output></label><label>Vertical <input id="cropY" type="range" min="0" max="100" value="50"><output id="cropYValue">50%</output></label></div><div class="image-editor-actions"><button type="button" id="applyCrop">Aplicar enquadramento</button><button type="button" class="muted" id="resetCrop">Centralizar foto</button></div><small>Use os controles para posicionar e aproximar a imagem. O recorte será salvo no produto.</small></div></div></div><div class="admin-actions"><button id="saveProduct">＋ Salvar produto</button><button class="muted" id="clearProduct">Limpar formulário</button></div><p id="productStatus" class="admin-status" aria-live="polite"></p></div><div class="admin-card"><h3>Produtos cadastrados</h3><input id="adminProductSearch" placeholder="Buscar produto..." style="width:100%;padding:11px;border:1px solid #ccd6e6;border-radius:9px;margin-bottom:12px"><div id="adminProductsList" class="admin-products-list"></div></div></div></section><section class="admin-pane" id="servicesPane"><div class="srv-top"><div class="srv-sum" id="srvSum"></div><button type="button" class="srv-new" id="srvNewBtn">＋ Novo pedido</button></div>
+<form class="srv-newform" id="srvNewForm" hidden><select id="nvService"><option>Hidráulica</option><option>Elétrico</option><option>Reforma</option><option>Pintura</option><option>Construção</option></select><input id="nvName" placeholder="Nome do cliente" maxlength="60"><input id="nvPhone" placeholder="WhatsApp (opcional)" maxlength="20"><input id="nvPlace" placeholder="Local do serviço" maxlength="120"><select id="nvUrg"><option value="urgente">🔴 Urgente</option><option value="alta">🟠 Alta</option><option value="media" selected>🟡 Média</option><option value="baixa">🟢 Baixa</option></select><input id="nvDesc" placeholder="Descrição" maxlength="600"><button type="submit">Salvar pedido</button></form>
+<div class="srv-filters"><select id="fStatus"><option value="abertos">Em aberto (novos + em andamento)</option><option value="todos">Todos</option><option value="novo">Somente novos</option><option value="andamento">Somente em andamento</option><option value="finalizado">Somente finalizados</option></select><select id="fUrg"><option value="">Todas as urgências</option><option value="urgente">🔴 Urgente</option><option value="alta">🟠 Alta</option><option value="media">🟡 Média</option><option value="baixa">🟢 Baixa</option></select><select id="fSvc"><option value="">Todos os serviços</option><option>Hidráulica</option><option>Elétrico</option><option>Reforma</option><option>Pintura</option><option>Construção</option></select><button type="button" id="srvReload">↻ Atualizar</button></div>
+<p id="srvStatus" class="admin-status" aria-live="polite"></p><div class="srv-list" id="srvList"></div></section><section class="admin-pane" id="storePane"><div class="admin-card"><h3>Informações exibidas no site</h3><div class="admin-fields"><label>WhatsApp com DDI e DDD<input id="adminPhone" placeholder="5534999999999"></label><label>Telefone exibido<input id="adminDisplayPhone" placeholder="(34) 3230-8882"></label><label>Título principal da página<input id="adminHeroTitle" placeholder="Tudo o que você precisa"></label><label>Frase de apresentação<input id="adminHeroText" placeholder="Especializada em soluções"></label><label class="wide">Texto sobre a loja<textarea id="adminAboutText" placeholder="Conte aos clientes sobre sua loja"></textarea></label><label>Cor principal<input id="adminPrimary" type="color" value="#073c9b"></label><label>Cor de destaque<input id="adminSecondary" type="color" value="#f3261d"></label></div><div class="admin-actions"><button id="saveStore">Salvar informações da loja</button></div><p id="storeStatus" class="admin-status" aria-live="polite"></p></div></section><section class="admin-pane" id="securityPane"><div class="admin-card"><h3>Conta e cópia de segurança</h3><p id="sessionInfo"></p><div class="admin-actions"><button class="muted" id="exportAdmin">⬇ Exportar backup (JSON)</button><button class="muted" id="logoutAdmin">Sair da administração</button></div><p id="adminStatus" class="admin-status" aria-live="polite"></p><p>Os produtos ficam no banco de dados online. Exporte o backup de vez em quando para ter uma cópia sua.</p></div></section></div></div>
   <div class="cart-panel" id="cartPanel" role="dialog" aria-modal="true" aria-label="Meu pedido">
     <div class="cart"><div class="cart-head"><h2>Meu pedido</h2><button class="close" id="closeCart" aria-label="Fechar">×</button></div><div class="cart-items" id="cartItems"></div><p class="cart-hint">Os preços e a disponibilidade serão confirmados pela equipe no WhatsApp.</p><button class="primary-btn checkout" id="checkout">Enviar pedido pelo WhatsApp ↗</button></div>
   </div>
 </div>
 <script>
-function updLoc(){try{const c=window.adminConfig||{};}catch(e){}const d=document.querySelector(".topline .container span:last-child");const t=document.getElementById("locPhone");if(t&&d)t.textContent=d.textContent.replace("📞","").trim();const a=document.getElementById("locPhoneLink");const w=document.getElementById("contactLink");if(a&&w)a.href=w.href;}
+function updLoc(v){const t=document.getElementById("locPhone");if(t&&v)t.textContent=v;const a=document.getElementById("locPhoneLink");const w=document.getElementById("contactLink");if(a&&w)a.href=w.href;}
 "use strict";
 const WHATSAPP = "553432308882";
 const products = [
@@ -684,8 +725,7 @@ function applyStoreConfig(){
   if(adminConfig.description) $("heroDescription").textContent=adminConfig.description;
   if(adminConfig.aboutText) $("aboutDescription").textContent=adminConfig.aboutText;
   if(adminConfig.displayPhone){
-    document.querySelector(".topline .container span:last-child").textContent="📞 "+adminConfig.displayPhone;
-    const fp=document.querySelector("footer .footer-inner div:nth-child(2) small"); if(fp) fp.textContent=adminConfig.displayPhone; updLoc();
+    const fp=document.querySelector("footer .footer-inner div:nth-child(2) small"); if(fp) fp.textContent=adminConfig.displayPhone; updLoc(adminConfig.displayPhone);
   }
 }
 async function loadRemote(){
@@ -785,9 +825,8 @@ function loadAdminConfig() {
   if(adminConfig.description) $("heroDescription").textContent=adminConfig.description;
   if(adminConfig.aboutText) $("aboutDescription").textContent=adminConfig.aboutText;
   if(adminConfig.displayPhone) {
-    document.querySelector(".topline .container span:last-child").textContent="📞 "+adminConfig.displayPhone;
     const footerPhone=document.querySelector("footer .footer-inner div:nth-child(2) small");
-    if(footerPhone) footerPhone.textContent=adminConfig.displayPhone; updLoc();
+    if(footerPhone) footerPhone.textContent=adminConfig.displayPhone; updLoc(adminConfig.displayPhone);
   }
 }
 function renderCats() {
@@ -1284,24 +1323,94 @@ document.addEventListener("keydown",e=>{
   }));
   form.querySelectorAll('input[name="serviceType"]').forEach(r=>r.addEventListener("change",sync));
   form.querySelectorAll("input,select,textarea").forEach(el=>el.addEventListener("input",()=>el.removeAttribute("aria-invalid")));
+  const URG={urgente:"Urgente (o mais rápido possível)",alta:"Alta (nesta semana)",media:"Média (neste mês)",baixa:"Baixa (planejando / só orçamento)"};
   const clean=s=>String(s||"").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"").replace(/\r/g,"").trim();
   form.addEventListener("submit",e=>{
     e.preventDefault();
-    const type=typeOf(), name=clean($("sfName").value), place=clean($("sfPlace").value), when=clean($("sfWhen").value), desc=clean($("sfDesc").value).replace(/\n{3,}/g,"\n\n");
-    ["sfName","sfPlace","sfWhen","sfDesc"].forEach(id=>$(id).removeAttribute("aria-invalid"));
+    const type=typeOf(), name=clean($("sfName").value), place=clean($("sfPlace").value), whenKey=clean($("sfWhen").value), when=URG[whenKey]||"", phoneC=clean($("sfPhone").value), desc=clean($("sfDesc").value).replace(/\n{3,}/g,"\n\n");
+    ["sfName","sfPlace","sfWhen","sfDesc","sfPhone"].forEach(id=>$(id).removeAttribute("aria-invalid"));
     chips.classList.remove("invalid");
     let bad=null, msg="";
     if(!type){ chips.classList.add("invalid"); bad=chips.querySelector("input"); msg="Escolha o tipo de serviço."; }
     else if(name.length<2){ bad=$("sfName"); msg="Informe seu nome."; }
     else if(place.length<3){ bad=$("sfPlace"); msg="Informe o bairro ou endereço do serviço."; }
-    else if(!when){ bad=$("sfWhen"); msg="Diga para quando você precisa do serviço."; }
+    else if(!when){ bad=$("sfWhen"); msg="Escolha o nível de urgência."; }
     else if(desc.length<10){ bad=$("sfDesc"); msg="Descreva em poucas palavras o que você precisa."; }
     if(bad){ if(bad.id) bad.setAttribute("aria-invalid","true"); say(msg,"err"); bad.focus(); return; }
     const phone=validatePhone(window.MKS_PHONE||WHATSAPP);
     if(!phone){ say("O WhatsApp da loja está indisponível no momento. Ligue para (34) 3230-8882.","err"); return; }
-    const text="Olá! Vim pelo site da MKS Megakasa Soluções e gostaria de solicitar um serviço.\n\n*Serviço:* "+type+"\n*Nome:* "+name+"\n*Local:* "+place+"\n*Quando preciso:* "+when+"\n\n*Descrição:*\n"+desc+"\n\nVou enviar as fotos aqui na conversa para a pré-análise. Obrigado!";
+    const text="Olá! Vim pelo site da MKS Megakasa Soluções e gostaria de solicitar um serviço.\n\n*Serviço:* "+type+"\n*Nome:* "+name+"\n*Local:* "+place+"\n*Urgência:* "+when+""+(phoneC?"\n*Meu WhatsApp:* "+phoneC:"")+"\n\n*Descrição:*\n"+desc+"\n\nVou enviar as fotos aqui na conversa para a pré-análise. Obrigado!";
+    try{ fetch(SB_URL+"/rest/v1/service_requests",{method:"POST",keepalive:true,headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({service:type,name:name.slice(0,60),phone:phoneC.slice(0,20),place:place.slice(0,120),urgency:whenKey,description:desc.slice(0,600)})}).catch(()=>{}); }catch(e){}
     const a=document.createElement("a"); a.href="https://wa.me/"+phone+"?text="+encodeURIComponent(text); a.target="_blank"; a.rel="noopener noreferrer"; document.body.append(a); a.click(); a.remove();
     say("Abrimos o WhatsApp com o seu pedido. Anexe as fotos na conversa para agilizar a pré-análise.","ok");
+  });
+})();
+
+// ===== Painel de pedidos de serviço (admin) =====
+(function(){
+  const URGS={urgente:{t:"Urgente",e:"🔴",r:0},alta:{t:"Alta",e:"🟠",r:1},media:{t:"Média",e:"🟡",r:2},baixa:{t:"Baixa",e:"🟢",r:3}};
+  const ST={novo:"Novo",andamento:"Em andamento",finalizado:"Finalizado"};
+  const SV={"Hidráulica":["🚿","svc-hid"],"Elétrico":["💡","svc-ele"],"Reforma":["🧱","svc-ref"],"Pintura":["🎨","svc-pin"],"Construção":["🏠","svc-con"]};
+  let rows=[]; const list=$("srvList");
+  const say=(t,err)=>{const n=$("srvStatus"); n.textContent=t||""; n.style.color=err?"#b3261e":"";};
+  const el=(tag,cls,txt)=>{const n=document.createElement(tag); if(cls) n.className=cls; if(txt!==undefined) n.textContent=txt; return n;};
+  const fmt=d=>{ if(!d) return "—"; const x=new Date(d.length===10?d+"T12:00:00":d); return isNaN(x)?"—":x.toLocaleDateString("pt-BR"); };
+  const today=()=>{const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+  async function load(){
+    say("Carregando…");
+    try{ rows=await sbRest("GET","service_requests?select=*&order=created_at.desc&limit=500")||[]; say(""); }
+    catch(e){ rows=[]; say(/relation|does not exist|404|PGRST/i.test(e.message)?"A tabela de pedidos ainda não foi criada no Supabase. Rode o arquivo pedidos_servico.sql (veja o passo a passo).":e.message,true); }
+    render();
+  }
+  async function patch(r,fields,btn){
+    try{ const out=await sbRest("PATCH","service_requests?id=eq."+encodeURIComponent(r.id),fields); Object.assign(r,out&&out[0]?out[0]:fields); say("Salvo ✓"); render(); }
+    catch(e){ say(e.message,true); }
+  }
+  function summary(){
+    const o=rows.filter(r=>r.status!=="finalizado");
+    const items=[["📥","Novos",rows.filter(r=>r.status==="novo").length],["🔧","Em andamento",rows.filter(r=>r.status==="andamento").length],["🔴","Urgentes abertos",o.filter(r=>r.urgency==="urgente").length],["⏰","Atrasados",o.filter(r=>r.due_date&&r.due_date<today()).length],["✅","Finalizados",rows.filter(r=>r.status==="finalizado").length]];
+    const box=$("srvSum"); box.textContent="";
+    items.forEach(([e,t,n])=>{const c=el("div","srv-stat"); c.append(el("span","",e),el("b","",String(n)),el("small","",t)); box.append(c);});
+  }
+  function card(r){
+    const u=URGS[r.urgency]||URGS.media, sv=SV[r.service]||["🛠","svc-hid"], late=r.status!=="finalizado"&&r.due_date&&r.due_date<today();
+    const c=el("article","srv-card u-"+(r.urgency||"media")+(r.status==="finalizado"?" done":"")); 
+    const ic=el("span","svc-ico "+sv[1]+" srv-ico",sv[0]); ic.setAttribute("aria-hidden","true");
+    const head=el("div","srv-head"); const t=el("div","srv-title"); t.append(el("strong","",r.service||"Serviço"),el("span","srv-badge b-"+(r.urgency||"media"),u.e+" "+u.t)); if(late) t.append(el("span","srv-badge b-late","⏰ Atrasado"));
+    head.append(t,el("small","",(r.name||"Sem nome")+(r.place?" • "+r.place:"")));
+    const top=el("div","srv-cardtop"); top.append(ic,head); c.append(top);
+    if(r.description) c.append(el("p","srv-desc",r.description));
+    const seg=el("div","srv-seg"); Object.keys(ST).forEach(k=>{const b=el("button",r.status===k?"on s-"+k:"",ST[k]); b.type="button"; b.addEventListener("click",()=>{ if(r.status!==k) patch(r,{status:k,done_at:k==="finalizado"?new Date().toISOString():null}); }); seg.append(b);}); c.append(seg);
+    const dates=el("div","srv-dates");
+    const d1=el("div","srv-d"); d1.append(el("small","","Solicitado em"),el("b","",fmt(r.created_at)));
+    const mk=(label,key)=>{const w=el("label","srv-d",""); w.append(el("small","",label)); const i=el("input"); i.type="date"; i.value=r[key]||""; i.addEventListener("change",()=>patch(r,{[key]:i.value||null})); w.append(i); return w;};
+    dates.append(d1,mk("Visita agendada","visit_date"),mk("Entrega prevista","due_date"));
+    if(r.status==="finalizado"){const d4=el("div","srv-d"); d4.append(el("small","","Concluído em"),el("b","",fmt(r.done_at))); dates.append(d4);}
+    c.append(dates);
+    const notes=el("textarea","srv-notes"); notes.rows=2; notes.maxLength=600; notes.placeholder="Anotações internas (orçamento, material, combinado…)"; notes.value=r.notes||"";
+    notes.addEventListener("change",()=>patch(r,{notes:notes.value.trim()||null})); c.append(notes);
+    const act=el("div","srv-act"); const ph=(r.phone||"").replace(/\D/g,"");
+    if(ph.length>=10){const a=el("a","srv-wa","💬 Chamar cliente"); a.href="https://wa.me/"+(ph.length<=11?"55":"")+ph; a.target="_blank"; a.rel="noopener"; act.append(a);}
+    const del=el("button","srv-del","🗑 Excluir"); del.type="button"; del.addEventListener("click",async()=>{ if(!confirm("Excluir este pedido de serviço?")) return; try{ await sbRest("DELETE","service_requests?id=eq."+encodeURIComponent(r.id)); rows=rows.filter(x=>x!==r); render(); say("Pedido excluído."); }catch(e){ say(e.message,true);} });
+    act.append(del); c.append(act); return c;
+  }
+  function render(){
+    summary(); list.textContent="";
+    const fs=$("fStatus").value, fu=$("fUrg").value, fv=$("fSvc").value;
+    let v=rows.filter(r=>(fs==="todos"||(fs==="abertos"?r.status!=="finalizado":r.status===fs))&&(!fu||r.urgency===fu)&&(!fv||r.service===fv));
+    v.sort((a,b)=>(a.status==="finalizado")-(b.status==="finalizado")||(URGS[a.urgency]||URGS.media).r-(URGS[b.urgency]||URGS.media).r||String(a.due_date||"9999").localeCompare(String(b.due_date||"9999"))||String(b.created_at).localeCompare(String(a.created_at)));
+    if(!v.length){ list.append(el("p","srv-empty",rows.length?"Nenhum pedido com esses filtros.":"Nenhum pedido registrado ainda. Os pedidos feitos pelo formulário do site aparecem aqui.")); return; }
+    v.forEach(r=>list.append(card(r)));
+  }
+  ["fStatus","fUrg","fSvc"].forEach(i=>$(i).addEventListener("change",render));
+  $("srvReload").addEventListener("click",load);
+  $("srvTabBtn").addEventListener("click",load);
+  $("srvNewBtn").addEventListener("click",()=>{const f=$("srvNewForm"); f.hidden=!f.hidden;});
+  $("srvNewForm").addEventListener("submit",async e=>{
+    e.preventDefault(); const name=$("nvName").value.trim(), desc=$("nvDesc").value.trim();
+    if(name.length<2){ say("Informe o nome do cliente.",true); return; }
+    try{ const out=await sbRest("POST","service_requests",{service:$("nvService").value,name,phone:$("nvPhone").value.trim(),place:$("nvPlace").value.trim(),urgency:$("nvUrg").value,description:desc}); if(out&&out[0]) rows.unshift(out[0]); e.target.reset(); e.target.hidden=true; render(); say("Pedido adicionado ✓"); }
+    catch(er){ say(er.message,true); }
   });
 })();
 loadRemote();
