@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedidos de Serviço · MKS</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#073c9b;--s:#f3261d;--bg:#f2f4f9;--card:#fff;--tx:#101827;--mu:#5d6b85;--ln:#dde3ef;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#14213a;--tx:#eef2fb;--mu:#a9b6cc;--ln:#27385a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}h1,h2,.nm{font-family:Poppins,Inter,sans-serif}
+.top{background:var(--p);color:#fff;border-bottom:4px solid var(--s);padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.top h1{font-size:18px;margin:0;flex:1}.top h1 i{color:#ff7a72}.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;background:var(--p);color:#fff}
+.top .btn{background:#ffffff26}.btn.red{background:var(--s)}.btn.gh{background:transparent;border:1px solid var(--ln);color:var(--tx)}.btn.wa{background:#1faa66}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px}
+.st{background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:10px 14px;cursor:pointer;text-align:left}
+.st b{display:block;font:800 26px Poppins;line-height:1.1}.st small{color:var(--mu);font-weight:600}.st.on{border-color:var(--p)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.bar input,.bar select,.f input,.f select,.f textarea{border:1.5px solid var(--ln);border-radius:10px;padding:10px;background:var(--card);min-width:0;width:100%}
+.bar input{flex:1;min-width:200px;width:auto}.bar select{width:auto}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--ln);border-left:7px solid var(--u,#c79500);border-radius:14px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.c:hover{box-shadow:0 8px 22px #0b2a6a29}.c.done{opacity:.65}.u-urgente{--u:#e8281f}.u-alta{--u:#ff8a00}.u-media{--u:#c79500}.u-baixa{--u:#1faa66}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}.nm{font-size:16px;font-weight:700}.mu{color:var(--mu);font-size:13px}
+.tag{font-size:11px;font-weight:800;border-radius:99px;padding:2px 9px;color:#fff;background:var(--u)}.tag.late{background:#7a1010}
+.d{margin:0;font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ov{display:none;position:fixed;inset:0;background:#050f2099;z-index:9;overflow:auto;padding:16px}.ov.open{display:block}
+.box{max-width:640px;margin:0 auto;background:var(--card);border-radius:18px;padding:20px}.box h2{margin:0 0 4px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.f{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px}.f.w{grid-column:1/-1}.f textarea{min-height:64px}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.msg{min-height:20px;font-weight:600;font-size:13px;color:var(--s)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mu);padding:40px}
+#login .box{max-width:380px;margin-top:12vh}#os{display:none}
+@media(max-width:560px){.g{grid-template-columns:1fr}}
+@media print{body>*:not(#os){display:none!important}#os{display:block;color:#000;background:#fff;font:13px/1.45 Inter,sans-serif;padding:0}
+#os h1{font:800 22px Poppins;margin:0}#os .hd{display:flex;justify-content:space-between;border-bottom:3px solid #073c9b;padding-bottom:8px;margin-bottom:12px}
+#os table{width:100%;border-collapse:collapse;margin-bottom:10px}#os td{border:1px solid #999;padding:6px 8px;vertical-align:top}#os td:first-child{width:150px;background:#eee;font-weight:700}
+#os .sig{display:flex;gap:40px;margin-top:60px}#os .sig div{flex:1;border-top:1px solid #000;text-align:center;padding-top:4px}}
+</style></head><body>
+<div class="ov open" id="login"><form class="box" id="lf"><h2>Pedidos de serviço</h2><p class="mu">Acesso da equipe MKS Megakasa</p>
+<div class="f"><label>E-mail<input id="em" type="email" required autocomplete="username"></label></div><div class="f" style="margin-top:10px"><label>Senha<input id="pw" type="password" required autocomplete="current-password"></label></div>
+<p class="msg" id="lm"></p><button class="btn red" style="width:100%">Entrar</button></form></div>
+<header class="top"><h1>MKS <i>·</i> Pedidos de serviço</h1><button class="btn" id="rl">↻ Atualizar</button><button class="btn" id="lo">Sair</button></header>
+<main class="wrap"><div class="stats" id="stats"></div>
+<div class="bar"><input id="q" type="search" placeholder="Buscar cliente, bairro, telefone, nº da OS…"><select id="fu"><option value="">Toda urgência</option><option value="urgente">🔴 Urgente</option><option value="alta">🟠 Alta</option><option value="media">🟡 Média</option><option value="baixa">🟢 Baixa</option></select>
+<select id="fs"><option value="Hidráulica">Hidráulica</option></select></div>
+<p class="msg" id="gm"></p><div class="list" id="list"></div></main>
+<div class="ov" id="det"><form class="box" id="df"><div class="row"><h2 id="dt"></h2><button type="button" class="btn gh" id="dx">✕</button></div><p class="mu" id="ds"></p><p id="dd" style="white-space:pre-wrap;margin:8px 0 14px"></p>
+<div class="g"><label class="f">Status<select id="status"><option value="novo">Novo</option><option value="andamento">Em andamento</option><option value="finalizado">Finalizado</option></select></label>
+<label class="f">Urgência<select id="urgency"><option value="urgente">Urgente</option><option value="alta">Alta</option><option value="media">Média</option><option value="baixa">Baixa</option></select></label>
+<label class="f">Visita agendada<input type="date" id="visit_date"></label><label class="f">Entrega prevista<input type="date" id="due_date"></label>
+<label class="f">Terceiro responsável<input id="assigned_name" maxlength="80" placeholder="Nome do prestador"></label><label class="f">WhatsApp do terceiro<input id="assigned_phone" type="tel" maxlength="20"></label>
+<label class="f">Valor combinado (R$)<input id="service_value" type="number" step="0.01" min="0"></label>
+<label class="f w">Materiais / instruções para o terceiro (sai na OS)<textarea id="materials" maxlength="600"></textarea></label>
+<label class="f w">Anotações internas (não saem na OS)<textarea id="notes" maxlength="600"></textarea></label></div>
+<p class="msg" id="dm"></p><div class="act"><button class="btn" id="sv">Salvar</button><button type="button" class="btn red" id="pr">🖨 Salvar e imprimir OS</button><a class="btn wa" id="wc" target="_blank" rel="noopener" hidden>💬 Cliente</a><a class="btn wa" id="wt" target="_blank" rel="noopener" hidden>💬 Terceiro</a><button type="button" class="btn gh" id="dl" style="margin-left:auto;color:#d4231a">Excluir</button></div></form></div>
+<section id="os"></section>
+<script>
+"use strict";
+const URL_="https://vodxgpwmiqaptqsgdwbd.supabase.co",KEY="sb_publishable_dmaS4eVqa1ateNl4Mkaz2A_cQL94Ziu",SK="mksStaffSession",T="service_requests";
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SV=["Hidráulica","Elétrico","Reforma","Pintura","Construção"],UR={urgente:["🔴","Urgente",0],alta:["🟠","Alta",1],media:["🟡","Média",2],baixa:["🟢","Baixa",3]},ST={novo:"Novo",andamento:"Em andamento",finalizado:"Finalizado"};
+$("fs").innerHTML='<option value="">Todo serviço</option>'+SV.map(s=>`<option>${s}</option>`).join("");
+let rows=[],cur=null,flt="abertos",known=null,timer;
+const rd=()=>{try{return JSON.parse(localStorage.getItem(SK)||"null")}catch(e){return null}},wr=s=>{try{s?localStorage.setItem(SK,JSON.stringify(s)):localStorage.removeItem(SK)}catch(e){}};
+const sess=j=>({a:j.access_token,r:j.refresh_token,x:Date.now()+(+j.expires_in||3600)*1e3});
+async function tok(){let s=rd();if(!s)return null;if(s.x-Date.now()>6e4)return s.a;
+ try{const r=await fetch(URL_+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.r})});if(!r.ok)throw 0;const n=sess(await r.json());wr(n);return n.a}catch(e){wr(null);return null}}
+async function api(m,p,b){const t=await tok();if(!t){show(false);throw new Error("Faça login novamente.")}
+ const r=await fetch(URL_+"/rest/v1/"+p,{method:m,headers:{apikey:KEY,Authorization:"Bearer "+t,"Content-Type":"application/json",Prefer:"return=representation"},body:b?JSON.stringify(b):undefined});
+ const x=await r.text();let j=null;try{j=x?JSON.parse(x):null}catch(e){}
+ if(!r.ok){const m_=(j&&j.message)||"erro "+r.status;throw new Error(/column|schema cache/i.test(m_)?"Faltam colunas no banco: rode o arquivo pedidos_servico_v2.sql no Supabase.":m_)}return j}
+function show(ok){$("login").classList.toggle("open",!ok);clearInterval(timer);if(ok){load();timer=setInterval(()=>{if(!document.hidden)load(true)},45e3)}}
+$("lf").onsubmit=async e=>{e.preventDefault();$("lm").textContent="Entrando…";
+ try{const r=await fetch(URL_+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({email:$("em").value.trim(),password:$("pw").value})});const j=await r.json();if(!r.ok)throw new Error("E-mail ou senha incorretos.");wr(sess(j));$("pw").value="";$("lm").textContent="";show(true)}catch(er){$("lm").textContent=er.message}};
+$("lo").onclick=()=>{wr(null);show(false)};$("rl").onclick=()=>load();
+const today=()=>new Date().toLocaleDateString("sv-SE"),late=r=>r.status!=="finalizado"&&r.due_date&&r.due_date<today();
+const fmt=d=>d?new Date(d.length===10?d+"T12:00":d).toLocaleDateString("pt-BR"):"—",os=r=>"OS-"+String(r.os_number||String(r.id).slice(0,6)).toUpperCase().padStart(4,"0");
+async function load(quiet){try{rows=await api("GET",`${T}?select=*&order=created_at.desc&limit=400`)||[];
+ const n=rows.filter(r=>r.status==="novo").length;if(quiet&&known!==null&&n>known){$("gm").textContent="🔔 Novo pedido de serviço recebido!";try{new AudioContext().resume().then(()=>{})}catch(e){}document.title="(•) Novo pedido · MKS"}else if(!quiet)$("gm").textContent="";known=n;render()}
+ catch(e){$("gm").textContent=e.message}}
+const F={abertos:r=>r.status!=="finalizado",novo:r=>r.status==="novo",andamento:r=>r.status==="andamento",atrasados:late,finalizado:r=>r.status==="finalizado",todos:()=>1};
+function render(){const S=[["abertos","Em aberto"],["novo","Novos"],["andamento","Em andamento"],["atrasados","Atrasados"],["finalizado","Finalizados"]];
+ $("stats").innerHTML=S.map(([k,t])=>`<button type="button" class="st ${flt===k?"on":""}" data-k="${k}"><b>${rows.filter(F[k]).length}</b><small>${t}</small></button>`).join("");
+ const q=$("q").value.toLowerCase().trim(),fu=$("fu").value,fs=$("fs").value;
+ const v=rows.filter(r=>F[flt](r)&&(!fu||r.urgency===fu)&&(!fs||r.service===fs)&&(!q||[r.name,r.place,r.phone,r.description,os(r),r.assigned_name].join(" ").toLowerCase().includes(q)))
+ .sort((a,b)=>(a.status==="finalizado")-(b.status==="finalizado")||(UR[a.urgency]||UR.media)[2]-(UR[b.urgency]||UR.media)[2]||String(a.due_date||"9").localeCompare(String(b.due_date||"9")));
+ $("list").innerHTML=v.length?v.map(r=>`<article class="c u-${esc(r.urgency||"media")} ${r.status==="finalizado"?"done":""}" data-id="${esc(r.id)}"><div class="row"><span class="nm">${esc(r.service)}</span><span><span class="tag">${(UR[r.urgency]||UR.media)[1]}</span> ${late(r)?'<span class="tag late">Atrasado</span>':""}</span></div>
+ <div><b>${esc(r.name||"Sem nome")}</b> <span class="mu">· ${esc(r.place||"")}</span></div><p class="d">${esc(r.description)}</p><div class="row mu"><span>${os(r)} · ${ST[r.status]||""}</span><span>${r.visit_date?"Visita "+fmt(r.visit_date):fmt(r.created_at)}</span></div>${r.assigned_name?`<div class="mu">👷 ${esc(r.assigned_name)}</div>`:""}</article>`).join(""):'<p class="empty">Nenhum pedido neste filtro.</p>'}
+$("stats").onclick=e=>{const b=e.target.closest("[data-k]");if(b){flt=b.dataset.k;render()}};["q","fu","fs"].forEach(i=>$(i).oninput=render);
+const FL=["status","urgency","visit_date","due_date","assigned_name","assigned_phone","service_value","materials","notes"];
+$("list").onclick=e=>{const c=e.target.closest("[data-id]");if(!c)return;cur=rows.find(r=>String(r.id)===c.dataset.id);if(!cur)return;
+ $("dt").textContent=os(cur)+" · "+cur.service;$("ds").textContent=`${cur.name||""} · ${cur.place||""} · ${cur.phone||"sem telefone"} · pedido em ${fmt(cur.created_at)}`;$("dd").textContent=cur.description||"";
+ FL.forEach(f=>$(f).value=cur[f]??"");$("dm").textContent="";const w=(el,p)=>{p=String(p||"").replace(/\D/g,"");el.hidden=p.length<10;el.href="https://wa.me/"+(p.length<=11?"55":"")+p};w($("wc"),cur.phone);w($("wt"),cur.assigned_phone);$("det").classList.add("open")};
+$("dx").onclick=()=>$("det").classList.remove("open");
+async function save(){const b={};FL.forEach(f=>{let v=$(f).value.trim();b[f]=v===""?null:f==="service_value"?+v:v});b.done_at=b.status==="finalizado"?(cur.done_at||new Date().toISOString()):null;
+ try{const o=await api("PATCH",`${T}?id=eq.${encodeURIComponent(cur.id)}`,b);Object.assign(cur,o&&o[0]?o[0]:b);render();$("dm").style.color="";$("dm").textContent="Salvo ✓";return true}catch(e){$("dm").style.color="";$("dm").textContent=e.message;return false}}
+$("df").onsubmit=e=>{e.preventDefault();save()};
+$("pr").onclick=async()=>{if(!await save())return;const r=cur,money=v=>v!=null&&v!==""?Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"A combinar",row=(a,b)=>`<tr><td>${a}</td><td>${esc(b||"—")}</td></tr>`;
+ $("os").innerHTML=`<div class="hd"><div><h1>MKS Megakasa Soluções</h1><div>Ordem de Serviço · Tel. (34) 3230-8882</div></div><div style="text-align:right"><h1>${os(r)}</h1><div>Emitida em ${fmt(new Date().toISOString())}</div></div></div>
+ <table>${row("Serviço",r.service)}${row("Urgência",(UR[r.urgency]||UR.media)[1])}${row("Cliente",r.name)}${row("Telefone",r.phone)}${row("Local do serviço",r.place)}${row("Visita agendada",r.visit_date?fmt(r.visit_date):"")}${row("Entrega prevista",r.due_date?fmt(r.due_date):"")}</table>
+ <table>${row("Descrição do serviço",r.description)}${row("Materiais / instruções",r.materials)}</table>
+ <table>${row("Terceiro responsável",r.assigned_name)}${row("Telefone do terceiro",r.assigned_phone)}${row("Valor combinado",money(r.service_value))}</table>
+ <p><b>Conclusão:</b> ____/____/______ &nbsp; Serviço executado conforme combinado: ( ) Sim ( ) Não &nbsp; Obs.: ______________________________</p>
+ <div class="sig"><div>Terceiro responsável</div><div>Cliente</div><div>MKS Megakasa</div></div>`;window.print()};
+$("dl").onclick=async()=>{if(!confirm("Excluir este pedido?"))return;try{await api("DELETE",`${T}?id=eq.${encodeURIComponent(cur.id)}`);rows=rows.filter(r=>r!==cur);$("det").classList.remove("open");render()}catch(e){$("dm").textContent=e.message}};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){document.title="Pedidos de Serviço · MKS";if(rd())load(true)}});
+(async()=>{show(!!await tok())})();
+</script></body></html>
