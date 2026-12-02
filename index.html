@@ -559,6 +559,15 @@ body.dialog-open .cart-fab{opacity:0 !important;pointer-events:none !important}
 .srv-wa{background:#1faa66;color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:8px 12px;border-radius:999px}
 .srv-del{border:0;background:transparent;color:#b3261e;font-weight:700;cursor:pointer;margin-left:auto}
 @media(max-width:540px){.srv-list{grid-template-columns:1fr}.srv-dates{grid-template-columns:1fr}}
+
+.send-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--site-primary),#0a55d6);color:#fff;font-family:var(--site-font-heading);font-weight:700;font-size:16px;border:0;border-radius:14px;padding:15px 28px;cursor:pointer;box-shadow:0 10px 22px #073c9b44;transition:transform .2s,box-shadow .2s}.send-btn:hover{transform:translateY(-2px)}.send-btn:disabled{opacity:.6;cursor:wait}
+.service-form.sent>*:not(.sf-done){display:none!important}.sf-done{text-align:center;padding:18px 6px}.sf-done[hidden]{display:none!important}.sf-done h3{margin:10px 0 8px}.sf-done p{max-width:46ch;margin:0 auto 20px;line-height:1.6}
+.sf-ok{width:68px;height:68px;margin:0 auto;border-radius:50%;background:#25d366;color:#fff;font-size:36px;display:grid;place-items:center;box-shadow:0 10px 24px #25d36659}
+.sf-done .wa-btn{text-decoration:none}.sf-again{display:block;margin:16px auto 0;background:none;border:0;color:var(--site-primary);font-weight:700;text-decoration:underline;cursor:pointer;font:inherit}
+@media(max-width:560px){.sf-grid{grid-template-columns:1fr}}
+.loc-card{display:flex;flex-direction:column}.loc-grid{grid-auto-rows:1fr}
+.loc-bubble{min-height:88px;box-sizing:border-box;padding:12px 18px}.loc-bubble:hover{transform:scale(1.02)}.loc-txt{flex:1;min-width:0}
+.loc-card .sa-btn{align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;margin:20px auto 0;min-width:200px}
 </style>
 </head>
 <body>
@@ -611,16 +620,24 @@ body.dialog-open .cart-fab{opacity:0 !important;pointer-events:none !important}
         </ol>
         <form class="service-form" id="serviceForm" novalidate>
           <h3>Solicite seu serviço</h3>
-          <p class="sf-sub">Preencha os dados abaixo. Ao enviar, abriremos o WhatsApp da loja com tudo pronto. É só anexar as fotos na conversa.</p>
+          <p class="sf-sub">Preencha os dados abaixo e envie o pedido. Nossa equipe recebe tudo organizado e entra em contato. Depois do envio, você ainda pode chamar a loja pelo WhatsApp para agilizar o atendimento.</p>
           <fieldset class="svc-chips"><legend>Qual serviço você precisa?</legend><label class="svc-chip"><input type="radio" name="serviceType" value="Hidráulica" required><span>Hidráulica</span></label><label class="svc-chip"><input type="radio" name="serviceType" value="Elétrico"><span>Elétrico</span></label><label class="svc-chip"><input type="radio" name="serviceType" value="Reforma"><span>Reforma</span></label><label class="svc-chip"><input type="radio" name="serviceType" value="Pintura"><span>Pintura</span></label><label class="svc-chip"><input type="radio" name="serviceType" value="Construção"><span>Construção</span></label></fieldset>
           <div class="sf-grid">
-            <label class="sf-field">Seu nome<input id="sfName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Como podemos te chamar?"></label>
-            <label class="sf-field">Bairro ou endereço do serviço<input id="sfPlace" name="place" type="text" maxlength="120" autocomplete="street-address" placeholder="Ex.: Bairro Santa Maria, Uberaba"></label>
-            <label class="sf-field">Seu WhatsApp (opcional)<input id="sfPhone" name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="(34) 99999-9999"></label><label class="sf-field full">Qual a urgência?<select id="sfWhen" name="when"><option value="">Selecione…</option><option value="urgente">🔴 Urgente (o mais rápido possível)</option><option value="alta">🟠 Alta (nesta semana)</option><option value="media">🟡 Média (neste mês)</option><option value="baixa">🟢 Baixa (planejando / só orçamento)</option></select></label>
-            <label class="sf-field full">Descreva o que precisa<textarea id="sfDesc" name="desc" rows="4" maxlength="600" placeholder="Conte o que está acontecendo ou o que você quer fazer. Pode ser curto, as fotos ajudam bastante."></textarea></label>
+            <label class="sf-field">Seu nome *<input id="sfName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+            <label class="sf-field">Seu WhatsApp *<input id="sfPhone" name="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="(34) 99999-9999"></label>
+            <label class="sf-field">Rua e número *<input id="sfPlace" name="place" type="text" maxlength="100" autocomplete="street-address" placeholder="Ex.: Rua das Flores, 123"></label>
+            <label class="sf-field">Bairro *<input id="sfDistrict" type="text" maxlength="60" placeholder="Ex.: Santa Maria"></label>
+            <label class="sf-field full">Ponto de referência ou complemento<input id="sfRef" type="text" maxlength="80" placeholder="Ex.: Apto 12, ao lado da padaria"></label>
+            <label class="sf-field">Tipo de local<select id="sfKind"><option value="">Selecione…</option><option>Casa</option><option>Apartamento</option><option>Comércio / loja</option><option>Obra / terreno</option><option>Outro</option></select></label>
+            <label class="sf-field">Melhor período para a visita<select id="sfSlot"><option value="">Qualquer horário</option><option>Manhã</option><option>Tarde</option><option>Fim de semana</option></select></label>
+            <label class="sf-field">Qual a urgência? *<select id="sfWhen" name="when"><option value="">Selecione…</option><option value="urgente">🔴 Urgente (o mais rápido possível)</option><option value="alta">🟠 Alta (nesta semana)</option><option value="media">🟡 Média (neste mês)</option><option value="baixa">🟢 Baixa (planejando / só orçamento)</option></select></label>
+            <label class="sf-field">Já tem os materiais?<select id="sfMat"><option value="">Não informar</option><option>Sim, já tenho os materiais</option><option>Não, preciso dos materiais</option><option>Não sei dizer</option></select></label>
+            <label class="sf-field full">Descreva o que precisa *<textarea id="sfDesc" name="desc" rows="4" maxlength="600" placeholder="Conte o que está acontecendo ou o que você quer fazer: onde fica o problema, há quanto tempo, medidas, etc."></textarea></label>
           </div>
-          <div class="sf-actions"><button class="wa-btn" type="submit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 2.67A13.2 13.2 0 0 0 4.7 22.5L2.7 29.3l7-1.84A13.2 13.2 0 1 0 16.04 2.67zm0 24.2a10.96 10.96 0 0 1-5.6-1.54l-.4-.24-4.15 1.09 1.11-4.04-.26-.42a10.97 10.97 0 1 1 9.3 5.15zm6.02-8.2c-.33-.17-1.95-.96-2.25-1.07-.3-.11-.52-.17-.74.17-.22.33-.85 1.07-1.04 1.29-.19.22-.38.25-.71.08a8.9 8.9 0 0 1-2.63-1.62 9.9 9.9 0 0 1-1.82-2.27c-.19-.33-.02-.5.14-.67.15-.15.33-.38.5-.57.17-.19.22-.33.33-.55.11-.22.06-.41-.03-.58-.08-.17-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.58.08-.88.41-.3.33-1.15 1.12-1.15 2.74s1.18 3.18 1.34 3.4c.17.22 2.32 3.55 5.63 4.97.79.34 1.4.54 1.88.69.79.25 1.51.22 2.08.13.63-.09 1.95-.8 2.22-1.57.28-.77.28-1.43.19-1.57-.08-.14-.3-.22-.63-.39z" fill="currentColor"/></svg>Enviar pelo WhatsApp</button><span class="sf-note">Você confirma o envio na própria conversa do WhatsApp.</span></div>
+          <div class="sf-actions"><button class="send-btn" type="submit">📨 Enviar pedido de serviço</button><span class="sf-note">* campos obrigatórios. O envio é gratuito e sem compromisso.</span></div>
           <p class="sf-status" id="serviceStatus" role="status" aria-live="polite"></p>
+          <div class="sf-done" id="sfDone" hidden><div class="sf-ok">✔</div><h3>Pedido enviado com sucesso!</h3><p>Recebemos os dados do seu serviço e nossa equipe vai analisar. Quer um atendimento mais rápido? Chame a loja agora pelo WhatsApp (já levamos o seu pedido pronto na mensagem) e envie fotos do local.</p>
+            <a class="wa-btn" id="sfWa" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 2.67A13.2 13.2 0 0 0 4.7 22.5L2.7 29.3l7-1.84A13.2 13.2 0 1 0 16.04 2.67zm0 24.2a10.96 10.96 0 0 1-5.6-1.54l-.4-.24-4.15 1.09 1.11-4.04-.26-.42a10.97 10.97 0 1 1 9.3 5.15zm6.02-8.2c-.33-.17-1.95-.96-2.25-1.07-.3-.11-.52-.17-.74.17-.22.33-.85 1.07-1.04 1.29-.19.22-.38.25-.71.08a8.9 8.9 0 0 1-2.63-1.62 9.9 9.9 0 0 1-1.82-2.27c-.19-.33-.02-.5.14-.67.15-.15.33-.38.5-.57.17-.19.22-.33.33-.55.11-.22.06-.41-.03-.58-.08-.17-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.58.08-.88.41-.3.33-1.15 1.12-1.15 2.74s1.18 3.18 1.34 3.4c.17.22 2.32 3.55 5.63 4.97.79.34 1.4.54 1.88.69.79.25 1.51.22 2.08.13.63-.09 1.95-.8 2.22-1.57.28-.77.28-1.43.19-1.57-.08-.14-.3-.22-.63-.39z" fill="currentColor"/></svg>Solicitar atendimento via WhatsApp</a><button type="button" class="sf-again" id="sfAgain">Fazer outro pedido</button></div>
         </form>
       </div>
     </section>
@@ -1325,25 +1342,37 @@ document.addEventListener("keydown",e=>{
   form.querySelectorAll("input,select,textarea").forEach(el=>el.addEventListener("input",()=>el.removeAttribute("aria-invalid")));
   const URG={urgente:"Urgente (o mais rápido possível)",alta:"Alta (nesta semana)",media:"Média (neste mês)",baixa:"Baixa (planejando / só orçamento)"};
   const clean=s=>String(s||"").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"").replace(/\r/g,"").trim();
-  form.addEventListener("submit",e=>{
+  form.addEventListener("submit",async e=>{
     e.preventDefault();
-    const type=typeOf(), name=clean($("sfName").value), place=clean($("sfPlace").value), whenKey=clean($("sfWhen").value), when=URG[whenKey]||"", phoneC=clean($("sfPhone").value), desc=clean($("sfDesc").value).replace(/\n{3,}/g,"\n\n");
-    ["sfName","sfPlace","sfWhen","sfDesc","sfPhone"].forEach(id=>$(id).removeAttribute("aria-invalid"));
+    const g=id=>clean($(id).value), type=typeOf(), name=g("sfName"), phoneC=g("sfPhone"), street=g("sfPlace"), dist=g("sfDistrict"), ref=g("sfRef"), kind=g("sfKind"), slot=g("sfSlot"), mat=g("sfMat"), whenKey=g("sfWhen"), when=URG[whenKey]||"", desc=g("sfDesc").replace(/\n{3,}/g,"\n\n");
+    ["sfName","sfPhone","sfPlace","sfDistrict","sfWhen","sfDesc"].forEach(id=>$(id).removeAttribute("aria-invalid"));
     chips.classList.remove("invalid");
     let bad=null, msg="";
     if(!type){ chips.classList.add("invalid"); bad=chips.querySelector("input"); msg="Escolha o tipo de serviço."; }
     else if(name.length<2){ bad=$("sfName"); msg="Informe seu nome."; }
-    else if(place.length<3){ bad=$("sfPlace"); msg="Informe o bairro ou endereço do serviço."; }
+    else if(phoneC.replace(/\D/g,"").length<10){ bad=$("sfPhone"); msg="Informe um WhatsApp válido, com DDD."; }
+    else if(street.length<3){ bad=$("sfPlace"); msg="Informe a rua e o número do serviço."; }
+    else if(dist.length<2){ bad=$("sfDistrict"); msg="Informe o bairro."; }
     else if(!when){ bad=$("sfWhen"); msg="Escolha o nível de urgência."; }
     else if(desc.length<10){ bad=$("sfDesc"); msg="Descreva em poucas palavras o que você precisa."; }
     if(bad){ if(bad.id) bad.setAttribute("aria-invalid","true"); say(msg,"err"); bad.focus(); return; }
-    const phone=validatePhone(window.MKS_PHONE||WHATSAPP);
-    if(!phone){ say("O WhatsApp da loja está indisponível no momento. Ligue para (34) 3230-8882.","err"); return; }
-    const text="Olá! Vim pelo site da MKS Megakasa Soluções e gostaria de solicitar um serviço.\n\n*Serviço:* "+type+"\n*Nome:* "+name+"\n*Local:* "+place+"\n*Urgência:* "+when+""+(phoneC?"\n*Meu WhatsApp:* "+phoneC:"")+"\n\n*Descrição:*\n"+desc+"\n\nVou enviar as fotos aqui na conversa para a pré-análise. Obrigado!";
-    try{ fetch(SB_URL+"/rest/v1/service_requests",{method:"POST",keepalive:true,headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({service:type,name:name.slice(0,60),phone:phoneC.slice(0,20),place:place.slice(0,120),urgency:whenKey,description:desc.slice(0,600)})}).catch(()=>{}); }catch(e){}
-    const a=document.createElement("a"); a.href="https://wa.me/"+phone+"?text="+encodeURIComponent(text); a.target="_blank"; a.rel="noopener noreferrer"; document.body.append(a); a.click(); a.remove();
-    say("Abrimos o WhatsApp com o seu pedido. Anexe as fotos na conversa para agilizar a pré-análise.","ok");
+    const place=street+" - "+dist+(ref?" (Ref.: "+ref+")":"");
+    const extra=[kind&&"Tipo de local: "+kind, slot&&"Melhor período: "+slot, mat&&"Materiais: "+mat].filter(Boolean).join("\n");
+    const full=(extra?extra+"\n\n":"")+desc;
+    const btn=form.querySelector(".send-btn"); btn.disabled=true; say("Enviando seu pedido…");
+    try{
+      const r=await fetch(SB_URL+"/rest/v1/service_requests",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({service:type,name:name.slice(0,60),phone:phoneC.slice(0,20),place:place.slice(0,200),urgency:whenKey,description:full.slice(0,1000)})});
+      if(!r.ok) throw new Error("http "+r.status);
+    }catch(er){ btn.disabled=false; say("Não conseguimos enviar agora. Tente novamente ou ligue para (34) 3230-8882.","err"); return; }
+    const phone=validatePhone(window.MKS_PHONE||WHATSAPP), wa=$("sfWa");
+    if(phone){
+      const text="Olá! Acabei de enviar um pedido de serviço pelo site da MKS Megakasa Soluções.\n\n*Serviço:* "+type+"\n*Nome:* "+name+"\n*WhatsApp:* "+phoneC+"\n*Local:* "+place+"\n*Urgência:* "+when+(extra?"\n"+extra.replace(/\n/g,"\n"):"")+"\n\n*Descrição:*\n"+desc+"\n\nPosso enviar fotos por aqui. Obrigado!";
+      wa.href="https://wa.me/"+phone+"?text="+encodeURIComponent(text); wa.hidden=false;
+    } else wa.hidden=true;
+    btn.disabled=false; say(""); form.classList.add("sent"); $("sfDone").hidden=false;
+    $("sfDone").scrollIntoView({behavior:"smooth",block:"center"});
   });
+  $("sfAgain").addEventListener("click",()=>{ form.reset(); form.classList.remove("sent"); $("sfDone").hidden=true; sync(); form.scrollIntoView({behavior:"smooth",block:"start"}); });
 })();
 
 // ===== Painel de pedidos de serviço (admin) =====
