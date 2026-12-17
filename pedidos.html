@@ -85,7 +85,7 @@ button,input,select,textarea{font:inherit;color:inherit}h1,h2,.nm,.brand-name,.s
 <p class="msg" id="pm"></p><div id="pgroups"></div></main>
 <div class="ov" id="pdet"><div class="box"><div class="row"><h2 id="pdt"></h2><button type="button" class="btn gh" id="pdx">✕</button></div><p class="mu" id="pds"></p><div class="dl2" id="pdl"></div>
 <div class="g"><label class="f">Status do cadastro<select id="pstatus"><option value="novo">Novo</option><option value="contatado">Contatado</option><option value="aprovado">Aprovado</option><option value="descartado">Descartado</option></select></label></div>
-<p class="msg" id="pdm"></p><div class="act"><button type="button" class="btn sm pr" id="psv2">Salvar status</button><a class="btn wa sm" id="pwa" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn gh sm" id="pdel" style="color:var(--s)">🗑 Excluir</button></div></div></div>
+<p class="msg" id="pdm"></p><div class="act"><button type="button" class="btn sm pr" id="psv2">Salvar status</button><a class="btn wa sm" id="pwa" target="_blank" rel="noopener">WhatsApp</a><a class="btn gh sm" id="pwa2" target="_blank" rel="noopener" hidden title="Alguns números antigos foram cadastrados no WhatsApp sem o dígito 9">Não abriu? Tentar sem o 9</a><button type="button" class="btn gh sm" id="pcp">📋 Copiar número</button><button type="button" class="btn gh sm" id="pdel" style="color:var(--s)">🗑 Excluir</button></div></div></div>
 
 <div class="ov" id="det"><form class="box" id="df"><div class="row"><h2 id="dt"></h2><button type="button" class="btn gh" id="dx">✕</button></div><p class="mu" id="ds"></p><p id="dd" style="white-space:pre-wrap;margin:8px 0 14px"></p>
 <details class="sgd" id="sgd" open hidden><summary id="sgs"></summary><div class="sg" id="sg"></div></details>
@@ -159,7 +159,7 @@ $("stats").onclick=e=>{const b=e.target.closest("[data-k]");if(b){flt=b.dataset.
 const FL=["place","status","urgency","visit_date","due_date","assigned_name","assigned_phone","service_value","execution_time","service_scope","materials","notes"];
 $("list").onclick=e=>{const c=e.target.closest("[data-id]");if(!c)return;cur=rows.find(r=>String(r.id)===c.dataset.id);if(!cur)return;
  $("dt").textContent=os(cur)+" · "+cur.service;$("ds").textContent=`${cur.name||""} · ${cur.place||""} · ${cur.phone||"sem telefone"} · pedido em ${fmt(cur.created_at)}`;$("dd").textContent=cur.description||"";
- FL.forEach(f=>$(f).value=cur[f]??"");$("dm").textContent="";const w=(el,p)=>{p=String(p||"").replace(/\D/g,"");el.hidden=p.length<10;el.href="https://wa.me/"+(p.length<=11?"55":"")+p};w($("wc"),cur.phone);w($("wt"),cur.assigned_phone);sgAll=false;renderSg();$("det").classList.add("open")};
+ FL.forEach(f=>$(f).value=cur[f]??"");$("dm").textContent="";const w=(el,p)=>{const u=waUrl(p);el.hidden=!u;el.href=u||"#"};w($("wc"),cur.phone);w($("wt"),cur.assigned_phone);sgAll=false;renderSg();$("det").classList.add("open")};
 $("dx").onclick=()=>$("det").classList.remove("open");
 async function save(){const b={};FL.forEach(f=>{let v=$(f).value.trim();b[f]=v===""?(f==="place"?"":null):f==="service_value"?+v:v});b.done_at=b.status==="finalizado"?(cur.done_at||new Date().toISOString()):null;
  try{const o=await api("PATCH",`${T}?id=eq.${encodeURIComponent(cur.id)}`,b);Object.assign(cur,o&&o[0]?o[0]:b);$("ds").textContent=`${cur.name||""} · ${cur.place||""} · ${cur.phone||"sem telefone"} · pedido em ${fmt(cur.created_at)}`;render();$("dm").style.color="";$("dm").textContent="Salvo ✓";renderSg();return true}catch(e){$("dm").style.color="";$("dm").textContent=e.message;return false}}
@@ -186,6 +186,41 @@ async function create(pr){const b={status:"novo"};NF.forEach(f=>{const v=$("n_"+
 $("nf").onsubmit=e=>{e.preventDefault();create(false)};$("np").onclick=()=>create(true);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){document.title="Pedidos de Serviço · MKS";unread=0;if(rd())load(true)}});
 
+/* ===== Telefone / WhatsApp: formatação e link universal ===== */
+function normPhone(raw){
+  const t=String(raw||"").trim(); let d=t.replace(/\D/g,""),plus=/^\+/.test(t)||/^00\d/.test(t);
+  if(/^00\d/.test(t)) d=d.replace(/^00/,"");
+  let br=!plus;
+  if(plus&&d.startsWith("55")&&(d.length===12||d.length===13)){br=true;d=d.slice(2)}
+  else if(!plus){
+    d=d.replace(/^0+/,"");
+    if(d.startsWith("55")&&(d.length===12||d.length===13)) d=d.slice(2);
+  }
+  if(br){
+    if(d.length===10&&/[6-8]/.test(d[2])) d=d.slice(0,2)+"9"+d.slice(2); // celular antigo sem o 9
+    const ddd=+d.slice(0,2),mob=d.length===11&&d[2]==="9",land=d.length===10&&/[2-5]/.test(d[2]);
+    const ok=ddd>=11&&ddd<=99&&d[1]!=="0"&&(mob||land);
+    const nat=d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length===10?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d;
+    return{ok,e164:"55"+d,display:ok?"+55 "+nat:nat,alt:mob?"55"+d.slice(0,2)+d.slice(3):"",mobile:mob,intl:false};
+  }
+  const ok=d.length>=8&&d.length<=15;
+  return{ok,e164:d,display:"+"+d,alt:"",mobile:false,intl:true};
+}
+const waUrl=ph=>{const n=normPhone(ph);return n.ok?"https://wa.me/"+n.e164:""};
+const phoneShow=ph=>{const n=normPhone(ph);return n.ok?n.display:String(ph||"")};
+function fmtPhone(v){
+  const t=String(v||"");let d=t.replace(/\D/g,"");const plus=/^\s*\+/.test(t);let pre="";
+  if(plus){
+    if(d.length<2&&"55".startsWith(d))return"+"+d;
+    if(d.startsWith("55")){pre="+55 ";d=d.slice(2)}else return"+"+d.slice(0,15);
+  }else if(d.length>11&&d.startsWith("55")){pre="+55 ";d=d.slice(2)}
+  d=d.replace(/^0+/,"").slice(0,11);
+  if(!d)return pre;
+  const o=d.length<=2?"("+d:d.length<=6?`(${d.slice(0,2)}) ${d.slice(2)}`:d.length<=10?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+  return pre+o;
+}
+function maskPhoneInput(el){if(!el)return;el.addEventListener("input",()=>{const v=fmtPhone(el.value);if(v!==el.value)el.value=v});el.addEventListener("blur",()=>{const n=normPhone(el.value);if(n.ok)el.value=n.display})}
+
 /* ===== Aba Prestadores ===== */
 const PS=[
  {k:"Hidráulica",t:"Hidráulica",i:"💧",c:"linear-gradient(145deg,#5ab0ff,#0a47b8)",m:/hidr/i},
@@ -197,7 +232,6 @@ const PSTT={novo:"Novo",contatado:"Contatado",aprovado:"Aprovado",descartado:"De
 const AVC={"Imediata":["av-now","🟢 Imediata"],"Em até 1 semana":["av-week","🔵 Em até 1 semana"],"Somente fins de semana":["av-fds","🟠 Só fins de semana"],"Somente para obras maiores":["av-big","🟣 Só obras maiores"]};
 let prow=[],pseen=null,pflt="ativos",psv="",pcur=null,sgAll=false,pclosed=new Set();
 const pkeys=p=>PS.filter(x=>x.m.test(String(p.services||""))).map(x=>x.k);
-const waUrl=ph=>{ph=String(ph||"").replace(/\D/g,"");return ph.length<10?"":"https://wa.me/"+(ph.length<=11?"55":"")+ph};
 const safeLink=l=>{l=String(l||"").trim();if(!l)return"";if(l[0]==="@")return"https://instagram.com/"+encodeURIComponent(l.slice(1));if(/^https?:\/\//i.test(l))return l;if(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(l))return"https://"+l;return""};
 const ago=d=>{const n=Math.floor((Date.now()-new Date(d))/864e5);return n<=0?"hoje":n===1?"ontem":"há "+n+" dias"};
 const avChip=a=>AVC[a]?`<span class="ch ${AVC[a][0]}">${AVC[a][1]}</span>`:`<span class="ch av-nd">⚪ Disponibilidade não informada</span>`;
@@ -215,7 +249,7 @@ function pcard(p,g){const w=waUrl(p.phone),others=pkeys(p).filter(k=>k!==g.k).ma
  <div class="meta">${avChip(p.availability)}${p.experience?`<span class="ch">🛠 ${esc(p.experience)}</span>`:""}${p.work_kind?`<span class="ch">${esc(p.work_kind)}</span>`:""}</div>
  <div class="mu">📍 ${esc([p.city,p.district].filter(Boolean).join(" · ")||"Local não informado")}${p.tools&&/^Sim|parte/i.test(p.tools)?" · 🧰 ferramentas":""}${p.vehicle&&!/^Não/i.test(p.vehicle)?" · 🚗 "+esc(p.vehicle):""}</div>
  ${p.description?`<p class="d">${esc(p.description)}</p>`:""}${others.length?`<div class="mu">Também atua em: ${esc(others.join(", "))}</div>`:""}
- <div class="cta"><span class="mu">${ago(p.created_at)} · ${esc(p.phone)}</span>${w?`<a class="btn wa sm" href="${w}" target="_blank" rel="noopener" data-wa="1">WhatsApp</a>`:""}</div></article>`}
+ <div class="cta"><span class="mu">${ago(p.created_at)} · ${esc(phoneShow(p.phone))}</span>${w?`<a class="btn wa sm" href="${w}" target="_blank" rel="noopener" data-wa="1">WhatsApp</a>`:`<span class="ch lvwarn" title="Confira o número no cadastro">⚠ Número inválido</span>`}</div></article>`}
 function renderP(){
  const nn=prow.filter(PF.novo).length;$("pbdg").textContent=nn||"";$("pbdg").dataset.n=nn;
  const S=[["ativos","Ativos"],["novo","Novos"],["contatado","Contatados"],["aprovado","Aprovados"],["descartado","Descartados"]];
@@ -234,8 +268,9 @@ $("pgroups").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.data
 $("pgroups").onclick=e=>{if(e.target.closest("[data-wa]"))return;const c=e.target.closest("[data-pid]");if(!c)return;pcur=prow.find(p=>String(p.id)===c.dataset.pid);if(pcur)openP()};
 function openP(){const p=pcur,L=safeLink(p.link),w=waUrl(p.phone),it=(a,b,c)=>b?`<div class="${c||""}"><small>${a}</small>${b}</div>`:"";
  $("pdt").textContent=p.name;$("pds").textContent=`Cadastro ${ago(p.created_at)} · ${fmt(p.created_at)}`;
- $("pdl").innerHTML=it("Especialidades",esc(p.services),"w")+it("WhatsApp",esc(p.phone))+it("E-mail",esc(p.email))+it("Cidade",esc(p.city))+it("Bairros / regiões",esc(p.district))+it("Disponibilidade",avChip(p.availability))+it("Experiência",esc(p.experience))+it("Como trabalha",esc(p.work_kind))+it("Ferramentas próprias",esc(p.tools))+it("Veículo",esc(p.vehicle))+(p.link?it("Portfólio / Instagram",L?`<a href="${esc(L)}" target="_blank" rel="noopener noreferrer">${esc(p.link)}</a>`:esc(p.link),"w"):"")+it("Sobre o profissional",`<span style="white-space:pre-wrap">${esc(p.description)}</span>`,"w");
- $("pstatus").value=p.status||"novo";$("pdm").textContent="";$("pwa").hidden=!w;$("pwa").href=w||"#";$("pdet").classList.add("open")}
+ $("pdl").innerHTML=it("Especialidades",esc(p.services),"w")+it("WhatsApp",esc(phoneShow(p.phone)))+it("E-mail",esc(p.email))+it("Cidade",esc(p.city))+it("Bairros / regiões",esc(p.district))+it("Disponibilidade",avChip(p.availability))+it("Experiência",esc(p.experience))+it("Como trabalha",esc(p.work_kind))+it("Ferramentas próprias",esc(p.tools))+it("Veículo",esc(p.vehicle))+(p.link?it("Portfólio / Instagram",L?`<a href="${esc(L)}" target="_blank" rel="noopener noreferrer">${esc(p.link)}</a>`:esc(p.link),"w"):"")+it("Sobre o profissional",`<span style="white-space:pre-wrap">${esc(p.description)}</span>`,"w");
+ $("pstatus").value=p.status||"novo";$("pdm").textContent="";$("pwa").hidden=!w;$("pwa").href=w||"#";{const n=normPhone(p.phone);$("pwa2").hidden=!n.alt;$("pwa2").href=n.alt?"https://wa.me/"+n.alt:"#";$("pcp").dataset.v=n.ok?n.display:String(p.phone||"");$("pdm").textContent=n.ok?"":"⚠ Este número parece incompleto ou inválido. Confira com o prestador."}$("pdet").classList.add("open")}
+$("pcp").onclick=async()=>{try{await navigator.clipboard.writeText($("pcp").dataset.v||"");$("pdm").style.color="";$("pdm").textContent="Número copiado ✓"}catch(e){$("pdm").textContent="Não foi possível copiar: "+$("pcp").dataset.v}};
 $("pdx").onclick=()=>$("pdet").classList.remove("open");
 $("psv2").onclick=async()=>{try{const o=await api("PATCH",`prestadores?id=eq.${encodeURIComponent(pcur.id)}`,{status:$("pstatus").value});Object.assign(pcur,o&&o[0]?o[0]:{status:$("pstatus").value});$("pdm").style.color="";$("pdm").textContent="Salvo ✓";renderP();renderSg()}catch(e){$("pdm").textContent=e.message}};
 $("pdel").onclick=async()=>{if(!confirm("Excluir este cadastro de prestador?"))return;try{await api("DELETE",`prestadores?id=eq.${encodeURIComponent(pcur.id)}`);prow=prow.filter(p=>p!==pcur);$("pdet").classList.remove("open");renderP();renderSg()}catch(e){$("pdm").textContent=e.message}};
@@ -258,12 +293,13 @@ function renderSg(){const box=$("sgd");if(!cur){box.hidden=true;return}
  box.hidden=false;$("sgs").textContent=`👷 Prestadores de ${g.t} (${L.length})`;
  if(!L.length){$("sg").innerHTML='<p class="mu" style="margin:0 0 12px">Nenhum prestador cadastrado para este serviço ainda.</p>';return}
  const vis=sgAll?L:L.slice(0,4),LV={ok:["lvok","✅ Combina"],warn:["lvwarn","🟡 Confirmar"],no:["lvno","⛔ Incompatível"]};
- $("sg").innerHTML=vis.map(({p,lv,why})=>{const w=waUrl(p.phone),on=cur.assigned_phone&&String(cur.assigned_phone).replace(/\D/g,"")===String(p.phone).replace(/\D/g,"");
+ $("sg").innerHTML=vis.map(({p,lv,why})=>{const w=waUrl(p.phone),on=cur.assigned_phone&&normPhone(cur.assigned_phone).e164===normPhone(p.phone).e164;
   return `<div class="sgi ${lv==="no"?"no":""}"><div class="t"><b>${esc(p.name)} ${p.status==="novo"?'<span class="ch st-novo">Novo</span>':p.status==="aprovado"?'<span class="ch st-aprovado">Aprovado</span>':""}</b><div class="meta" style="display:flex;flex-wrap:wrap;gap:5px;margin:3px 0">${avChip(p.availability)}<span class="ch ${LV[lv][0]}">${LV[lv][1]}</span>${p.experience?`<span class="ch">🛠 ${esc(p.experience)}</span>`:""}</div><div class="mu">${esc(why.join(" · "))}${p.district?" · 📍 "+esc(p.district):""}</div></div>
   <div class="acts">${w?`<a class="btn wa sm" href="${w}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button type="button" class="btn sm pr" data-assign="${esc(p.id)}">${on?"✔ Atribuído":"Atribuir"}</button></div></div>`}).join("")+(L.length>4?`<button type="button" class="btn gh sm" style="color:var(--p)" id="sgmore">${sgAll?"Mostrar menos":"Ver todos ("+L.length+")"}</button>`:"")}
 $("sg").onclick=e=>{if(e.target.id==="sgmore"){sgAll=!sgAll;renderSg();return}const b=e.target.closest("[data-assign]");if(!b)return;const p=prow.find(x=>String(x.id)===b.dataset.assign);if(!p)return;
- $("assigned_name").value=p.name;$("assigned_phone").value=p.phone;$("dm").style.color="";$("dm").textContent="Prestador atribuído. Clique em Salvar para gravar no pedido.";renderSg()};
+ $("assigned_name").value=p.name;$("assigned_phone").value=phoneShow(p.phone);$("dm").style.color="";$("dm").textContent="Prestador atribuído. Clique em Salvar para gravar no pedido.";renderSg()};
 ["urgency","visit_date"].forEach(i=>$(i).addEventListener("change",renderSg));
+["assigned_phone","n_phone","n_assigned_phone"].forEach(i=>maskPhoneInput($(i)));
 try{if(localStorage.getItem("mksTab")==="p")tabGo("p")}catch(e){}
 (async()=>{show(!!await tok())})();
 </script></body></html>

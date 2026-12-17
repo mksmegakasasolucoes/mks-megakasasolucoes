@@ -662,7 +662,7 @@ body.dialog-open .cart-fab{opacity:0 !important;pointer-events:none !important}
           <p class="work-hint" id="workHint" style="margin-top:14px">Áreas selecionadas: <b id="workPicked">nenhuma</b></p>
           <div class="sf-grid">
             <label class="sf-field">Nome completo *<input id="wName" type="text" maxlength="80" autocomplete="name" placeholder="Seu nome"></label>
-            <label class="sf-field">Seu WhatsApp *<input id="wPhone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="(34) 99999-9999"></label>
+            <label class="sf-field">Seu WhatsApp *<input id="wPhone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="(34) 99999-9999 (com DDD)"></label>
             <label class="sf-field">E-mail (opcional)<input id="wEmail" type="email" maxlength="100" autocomplete="email" placeholder="seuemail@exemplo.com"></label>
             <label class="sf-field">Cidade *<input id="wCity" type="text" maxlength="60" autocomplete="address-level2" placeholder="Ex.: Uberaba" value="Uberaba"></label>
             <label class="sf-field full">Bairros ou regiões em que você atende<input id="wDistrict" type="text" maxlength="120" placeholder="Ex.: Centro, Santa Maria, Boa Vista"></label>
@@ -696,6 +696,41 @@ body.dialog-open .cart-fab{opacity:0 !important;pointer-events:none !important}
 <script>
 const $=id=>document.getElementById(id);
 const WHATSAPP="553432308882";
+/* ===== Telefone / WhatsApp: formatação e link universal ===== */
+function normPhone(raw){
+  const t=String(raw||"").trim(); let d=t.replace(/\D/g,""),plus=/^\+/.test(t)||/^00\d/.test(t);
+  if(/^00\d/.test(t)) d=d.replace(/^00/,"");
+  let br=!plus;
+  if(plus&&d.startsWith("55")&&(d.length===12||d.length===13)){br=true;d=d.slice(2)}
+  else if(!plus){
+    d=d.replace(/^0+/,"");
+    if(d.startsWith("55")&&(d.length===12||d.length===13)) d=d.slice(2);
+  }
+  if(br){
+    if(d.length===10&&/[6-8]/.test(d[2])) d=d.slice(0,2)+"9"+d.slice(2); // celular antigo sem o 9
+    const ddd=+d.slice(0,2),mob=d.length===11&&d[2]==="9",land=d.length===10&&/[2-5]/.test(d[2]);
+    const ok=ddd>=11&&ddd<=99&&d[1]!=="0"&&(mob||land);
+    const nat=d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length===10?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d;
+    return{ok,e164:"55"+d,display:ok?"+55 "+nat:nat,alt:mob?"55"+d.slice(0,2)+d.slice(3):"",mobile:mob,intl:false};
+  }
+  const ok=d.length>=8&&d.length<=15;
+  return{ok,e164:d,display:"+"+d,alt:"",mobile:false,intl:true};
+}
+const waUrl=ph=>{const n=normPhone(ph);return n.ok?"https://wa.me/"+n.e164:""};
+const phoneShow=ph=>{const n=normPhone(ph);return n.ok?n.display:String(ph||"")};
+function fmtPhone(v){
+  const t=String(v||"");let d=t.replace(/\D/g,"");const plus=/^\s*\+/.test(t);let pre="";
+  if(plus){
+    if(d.length<2&&"55".startsWith(d))return"+"+d;
+    if(d.startsWith("55")){pre="+55 ";d=d.slice(2)}else return"+"+d.slice(0,15);
+  }else if(d.length>11&&d.startsWith("55")){pre="+55 ";d=d.slice(2)}
+  d=d.replace(/^0+/,"").slice(0,11);
+  if(!d)return pre;
+  const o=d.length<=2?"("+d:d.length<=6?`(${d.slice(0,2)}) ${d.slice(2)}`:d.length<=10?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+  return pre+o;
+}
+function maskPhoneInput(el){if(!el)return;el.addEventListener("input",()=>{const v=fmtPhone(el.value);if(v!==el.value)el.value=v});el.addEventListener("blur",()=>{const n=normPhone(el.value);if(n.ok)el.value=n.display})}
+
 // Mesma conexão do site principal (chave pública/publishable do Supabase).
 const SB_URL="https://vodxgpwmiqaptqsgdwbd.supabase.co", SB_KEY="sb_publishable_dmaS4eVqa1ateNl4Mkaz2A_cQL94Ziu";
 $("year").textContent=new Date().getFullYear();
@@ -723,6 +758,7 @@ $("mobileMenuToggle").addEventListener("click",()=>{
   document.querySelectorAll(".service-steps li").forEach((el,i)=>watch(el,i*100));
   watch($("workForm"),0);
 })();
+maskPhoneInput($("wPhone"));
 // ===== Formulário de prestadores =====
 (function(){
   const form=$("workForm"), status=$("workStatus"), grid=$("workGrid");
@@ -748,7 +784,7 @@ $("mobileMenuToggle").addEventListener("click",()=>{
     let bad=null,msg="";
     if(!services.length){grid.classList.add("invalid");bad=cards[0];msg="Escolha pelo menos uma especialidade.";}
     else if(name.length<3){bad=$("wName");msg="Informe seu nome completo.";}
-    else if(phone.replace(/\D/g,"").length<10){bad=$("wPhone");msg="Informe um WhatsApp válido, com DDD.";}
+    else if(!normPhone(phone).ok){bad=$("wPhone");msg="Informe um WhatsApp válido, com DDD. Ex.: (34) 99999-9999";}
     else if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){bad=$("wEmail");msg="Esse e-mail não parece válido.";}
     else if(city.length<2){bad=$("wCity");msg="Informe a sua cidade.";}
     else if(!exp){bad=$("wExp");msg="Informe o seu tempo de experiência.";}
@@ -757,7 +793,7 @@ $("mobileMenuToggle").addEventListener("click",()=>{
     else if(!$("wConsent").checked){bad=$("wConsent");$("wConsentBox").classList.add("invalid");msg="Marque a autorização para podermos entrar em contato.";}
     if(bad){if(bad.id)bad.setAttribute("aria-invalid","true");say(msg,"err");bad.focus();return;}
     const detalhes=[exp&&"Experiência: "+exp,kind&&"Atuação: "+kind,tools&&"Ferramentas: "+tools,car&&"Veículo: "+car,avail&&"Disponibilidade: "+avail,district&&"Regiões: "+district,link&&"Portfólio: "+link,email&&"E-mail: "+email].filter(Boolean);
-    const record={services:services.join(", "),name:name.slice(0,80),phone:phone.slice(0,20),email:email.slice(0,100),city:city.slice(0,60),district:district.slice(0,120),experience:exp,work_kind:kind,tools,vehicle:car,availability:avail,link:link.slice(0,120),description:desc.slice(0,800),consent:true};
+    const record={services:services.join(", "),name:name.slice(0,80),phone:normPhone(phone).display.slice(0,20),email:email.slice(0,100),city:city.slice(0,60),district:district.slice(0,120),experience:exp,work_kind:kind,tools,vehicle:car,availability:avail,link:link.slice(0,120),description:desc.slice(0,800),consent:true};
     const waText="Olá! Quero me cadastrar como prestador de serviço da MKS Megakasa Soluções.\n\n*Áreas:* "+services.join(", ")+"\n*Nome:* "+name+"\n*WhatsApp:* "+phone+"\n*Cidade:* "+city+"\n"+detalhes.join("\n")+"\n\n*Sobre mim:*\n"+desc;
     const btn=form.querySelector(".send-btn"); btn.disabled=true; say("Enviando seu cadastro…"); $("wFallback").hidden=true;
     try{
